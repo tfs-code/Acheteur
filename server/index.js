@@ -11,5 +11,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Acheteur API running on http://localhost:${PORT}`);
+    console.log(
+        `\x1b[32mAcheteur API running on \x1b[33mhttp://localhost:${PORT}\x1b[0m`,
+    );
 });
