@@ -1,0 +1,13 @@
+{
+    "name": "acheteur",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Acheteur: a full-stack e-commerce shop built with React, Express, PostgreSQL, Passport and Stripe.",
+    "scripts": {
+        "build": "npm install --prefix server && npm install --prefix client --include=dev && npm run build --prefix client",
+        "start": "npm start --prefix server"
+    },
+    "engines": {
+        "node": "24.x"
+    }
+}

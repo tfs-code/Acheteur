@@ -1,0 +1,93 @@
+# Acheteur API requests for the VS Code "REST Client" extension.
+# Start the API (npm run dev in server), then click "Send Request" above any request.
+# REST Client remembers cookies, so after register or login the later requests are logged in.
+
+@base = http://localhost:3000/api
+
+### Health check
+GET {{base}}/health
+
+### All products
+GET {{base}}/products
+
+### Products in one category
+GET {{base}}/products?category=kitchen
+
+### Category names
+GET {{base}}/products/categories
+
+### One product
+GET {{base}}/products/1
+
+### A product that doesn't exist (404)
+GET {{base}}/products/999
+
+### Register (change the email each time, or you'll get 409)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123",
+    "firstName": "Test",
+    "lastName": "User"
+}
+
+### Log in
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### Who am I? (401 when logged out)
+GET {{base}}/auth/me
+
+### My profile
+GET {{base}}/users/me
+
+### Update my name
+PUT {{base}}/users/me
+Content-Type: application/json
+
+{
+    "firstName": "Testy",
+    "lastName": "McTest"
+}
+
+### My cart
+GET {{base}}/cart
+
+### Add 2 of product 4 to my cart
+POST {{base}}/cart/items
+Content-Type: application/json
+
+{
+    "productId": 4,
+    "quantity": 2
+}
+
+### Change product 4's quantity to 3
+PATCH {{base}}/cart/items/4
+Content-Type: application/json
+
+{
+    "quantity": 3
+}
+
+### Remove product 4
+DELETE {{base}}/cart/items/4
+
+### Start checkout (needs Stripe keys in .env)
+POST {{base}}/checkout
+
+### My orders, newest first
+GET {{base}}/orders
+
+### One order (only works if it's yours)
+GET {{base}}/orders/1
+
+### Log out
+POST {{base}}/auth/logout
