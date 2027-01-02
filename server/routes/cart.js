@@ -21,7 +21,7 @@ function checkStock(product, quantity) {
     if (quantity > product.stock) {
         throw httpError(
             400,
-            product.stock === 0 ? `${product.name} is out of stock` : `Only ${product.stock} ${product.name} left in stock`,
+            product.stock === 0 ? `${product.name} is out of stock` : `${product.name}: only ${product.stock} left in stock`,
         );
     }
 }

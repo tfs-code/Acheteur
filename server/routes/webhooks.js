@@ -43,7 +43,7 @@ async function markOrderPaid(orderId) {
 // signature check needs. This router is mounted before express.json().
 router.post("/stripe", express.raw({ type: "application/json" }), async (req, res) => {
     if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) {
-        return res.status(503).json({ error: "Payments are not set up yet" });
+        return res.status(503).json({ error: "Payments are not available right now" });
     }
 
     let event;

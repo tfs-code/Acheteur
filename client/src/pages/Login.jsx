@@ -6,8 +6,8 @@ import { useAuth } from "../context/auth";
 import { returnPath } from "../utils/returnPath";
 
 const GOOGLE_ERRORS = {
-    google: "Google sign-in didn't work. Please try again, or log in with your email.",
-    google_unavailable: "Google sign-in isn't set up yet. Please log in with your email.",
+    google: "Signing in with Google didn't work. Please try again or log in with your email.",
+    google_unavailable: "Signing in with Google isn't available right now. Please log in with your email.",
 };
 
 export default function Login() {

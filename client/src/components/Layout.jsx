@@ -60,7 +60,7 @@ export default function Layout() {
             <footer className="site-footer">
                 <div className="container footer-inner">
                     <span>&copy; {new Date().getFullYear()} Acheteur</span>
-                    <span>A portfolio project. Payments run in Stripe test mode, so no real money moves.</span>
+                    <span>A portfolio project. Payments use Stripe test mode, so no real money is taken.</span>
                 </div>
             </footer>
         </div>

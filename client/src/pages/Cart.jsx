@@ -45,9 +45,9 @@ export default function Cart() {
         return (
             <section className="narrow empty-state">
                 <h1>Your cart is empty</h1>
-                <p>Find something you'll love in the shop.</p>
+                <p>Items you add will appear here.</p>
                 <Link to="/" className="button button-primary">
-                    Start shopping
+                    Browse products
                 </Link>
             </section>
         );
@@ -111,9 +111,12 @@ export default function Cart() {
                     <strong>{formatPrice(cart.totalPence)}</strong>
                 </div>
                 <button type="button" className="button button-primary" onClick={handleCheckout} disabled={disabled}>
-                    {checkingOut ? "Taking you to payment..." : "Checkout"}
+                    {checkingOut ? "Opening Stripe..." : "Checkout"}
                 </button>
-                <p className="hint">You'll pay on Stripe's secure page. Test card: 4242 4242 4242 4242.</p>
+                <p className="hint">
+                    Payment is handled by Stripe in test mode. Use the card 4242 4242 4242 4242 with any future expiry
+                    date and any CVC.
+                </p>
             </div>
         </section>
     );

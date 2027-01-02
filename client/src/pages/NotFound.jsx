@@ -4,7 +4,7 @@ export default function NotFound() {
     return (
         <section className="narrow empty-state">
             <h1>Page not found</h1>
-            <p>The page you're looking for doesn't exist.</p>
+            <p>There's no page at this address.</p>
             <Link to="/" className="button button-primary">
                 Back to the shop
             </Link>

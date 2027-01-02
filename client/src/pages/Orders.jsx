@@ -22,9 +22,9 @@ export default function Orders() {
         return (
             <section className="narrow empty-state">
                 <h1>No orders yet</h1>
-                <p>When you buy something, it will show up here.</p>
+                <p>Orders you place will be listed here.</p>
                 <Link to="/" className="button button-primary">
-                    Start shopping
+                    Browse products
                 </Link>
             </section>
         );

@@ -38,7 +38,7 @@ router.post("/register", authLimiter, async (req, res) => {
 
     const existing = await db.query("SELECT id FROM users WHERE email = $1", [email]);
     if (existing.rows.length > 0) {
-        throw httpError(409, "Email already registered");
+        throw httpError(409, "An account with this email already exists. Try logging in instead.");
     }
 
     // The hash includes a random salt, so two users with the same
@@ -54,7 +54,7 @@ router.post("/register", authLimiter, async (req, res) => {
         // 23505 is Postgres' "unique value already exists" error, which can
         // happen if two sign-ups with the same email arrive at the same moment.
         if (err.code === "23505") {
-            throw httpError(409, "Email already registered");
+            throw httpError(409, "An account with this email already exists. Try logging in instead.");
         }
         throw err;
     }
@@ -75,7 +75,7 @@ router.post("/login", authLimiter, (req, res, next) => {
             return next(err);
         }
         if (!user) {
-            return res.status(401).json({ error: (info && info.message) || "Invalid email or password" });
+            return res.status(401).json({ error: (info && info.message) || "Incorrect email or password" });
         }
         req.login(user, (loginErr) => {
             if (loginErr) {

@@ -40,12 +40,12 @@ passport.use(
             // so nobody can use the login form to find out who has an account.
             // Google-only users have no password_hash, so they can't log in here.
             if (!row || !row.password_hash) {
-                return done(null, false, { message: "Invalid email or password" });
+                return done(null, false, { message: "Incorrect email or password" });
             }
 
             const matches = await bcrypt.compare(String(password), row.password_hash);
             if (!matches) {
-                return done(null, false, { message: "Invalid email or password" });
+                return done(null, false, { message: "Incorrect email or password" });
             }
 
             const { password_hash: _hash, ...user } = row;

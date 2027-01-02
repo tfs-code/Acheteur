@@ -13,7 +13,7 @@ const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
 // then sends back the URL of Stripe's payment page.
 router.post("/", requireAuth, async (req, res) => {
     if (!stripe) {
-        throw httpError(503, "Payments are not set up yet");
+        throw httpError(503, "Payments are not available right now");
     }
 
     // The cart is read from the database, never from the request body,
@@ -26,7 +26,7 @@ router.post("/", requireAuth, async (req, res) => {
         if (item.quantity > item.stock) {
             throw httpError(
                 400,
-                item.stock === 0 ? `${item.name} is out of stock` : `Only ${item.stock} ${item.name} left in stock`,
+                item.stock === 0 ? `${item.name} is out of stock` : `${item.name}: only ${item.stock} left in stock`,
             );
         }
     }

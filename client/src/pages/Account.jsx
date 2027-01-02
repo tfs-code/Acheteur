@@ -56,8 +56,8 @@ function AccountForm({ profile }) {
             <dl className="details">
                 <dt>Email</dt>
                 <dd>{profile.email}</dd>
-                <dt>Signs in with</dt>
-                <dd>{signInMethods.join(" and ")}</dd>
+                <dt>Log in with</dt>
+                <dd>{signInMethods.join(", or ")}</dd>
                 <dt>Member since</dt>
                 <dd>{formatDate(profile.createdAt)}</dd>
             </dl>
@@ -66,7 +66,7 @@ function AccountForm({ profile }) {
             <ErrorMessage error={error} />
             {saved && (
                 <div className="alert alert-success" role="status">
-                    Saved.
+                    Your name has been updated.
                 </div>
             )}
             <form onSubmit={handleSubmit}>

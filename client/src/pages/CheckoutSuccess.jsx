@@ -66,17 +66,17 @@ export default function CheckoutSuccess() {
     if (order && order.status === "paid") {
         return (
             <section className="narrow empty-state">
-                <h1>Thank you!</h1>
+                <h1>Payment received</h1>
                 <p>
-                    Payment received for order <strong>{formatOrderNumber(order.id)}</strong> (
-                    {formatPrice(order.totalPence)}).
+                    Thank you. Your payment of {formatPrice(order.totalPence)} for order{" "}
+                    <strong>{formatOrderNumber(order.id)}</strong> has gone through.
                 </p>
                 <div className="button-row">
                     <Link to={`/orders/${order.id}`} className="button button-primary">
                         View your order
                     </Link>
                     <Link to="/" className="button">
-                        Keep shopping
+                        Continue shopping
                     </Link>
                 </div>
             </section>
@@ -91,7 +91,7 @@ export default function CheckoutSuccess() {
             {!gaveUp && <Loading label="Waiting for confirmation from Stripe..." />}
             {gaveUp && (
                 <p>
-                    This is taking longer than usual. Your order will update as soon as Stripe confirms the payment.
+                    This is taking longer than usual. Your order will update once Stripe confirms the payment.
                 </p>
             )}
             {order && (

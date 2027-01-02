@@ -20,8 +20,8 @@ export default function Home() {
     return (
         <section>
             <div className="hero">
-                <h1>Considered things for everyday living</h1>
-                <p>Homeware, kitchen pieces and accessories, made to be used and kept.</p>
+                <h1>Homeware, kitchen and accessories</h1>
+                <p>Browse the full range or filter by category.</p>
             </div>
 
             {categories.data && categories.data.length > 0 && (
